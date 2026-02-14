@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Formulario Indeed</title>
+</head>
+<body>
+  <h2>Formulario Preguntas Indeed</h2>
+  <form id="formIndeed">
+    ¿Por qué quieres trabajar aquí? <input type="text" id="pregunta1"><br>
+    ¿Cuál es tu mayor fortaleza? <input type="text" id="pregunta2"><br>
+    ¿Cuál es tu mayor debilidad? <input type="text" id="pregunta3"><br>
+    ¿Dónde te ves en 5 años? <input type="text" id="pregunta4"><br>
+    <button type="button" onclick="construirIndeed()">Generar JSON</button>
+  </form>
+
+  <pre id="resultadoIndeed"></pre>
+
+  <script>
+    function construirIndeed() {
+      var preguntasObj = {
+        motivoTrabajo: document.getElementById("pregunta1").value,
+        fortaleza: document.getElementById("pregunta2").value,
+        debilidad: document.getElementById("pregunta3").value,
+        futuro: document.getElementById("pregunta4").value
+      };
+
+      document.getElementById("resultadoIndeed").textContent = JSON.stringify(preguntasObj, null, 2);
+    }
+  </script>
+</body>
+</html>
+

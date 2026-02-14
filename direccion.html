@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Formulario Dirección</title>
+</head>
+<body>
+  <h2>Formulario Dirección</h2>
+  <form id="formDireccion">
+    Calle y Número: <input type="text" id="calleNumero"><br>
+    Colonia: <input type="text" id="colonia"><br>
+    Código Postal: <input type="text" id="codigoPostal"><br>
+    Estado: <input type="text" id="estado"><br>
+    <button type="button" onclick="construirDireccion()">Generar Dirección</button>
+  </form>
+
+  <p><strong>Dirección completa:</strong> <span id="direccionGenerada"></span></p>
+  <pre id="resultadoDireccion"></pre>
+
+  <script>
+    function construirDireccion() {
+      var calleNumero = document.getElementById("calleNumero").value;
+      var colonia = document.getElementById("colonia").value;
+      var codigoPostal = document.getElementById("codigoPostal").value;
+      var estado = document.getElementById("estado").value;
+
+      var direccionCompleta = calleNumero + ", Col. " + colonia + ", CP " + codigoPostal + ", " + estado;
+
+      var direccionObj = 
+
+      document.getElementById("direccionGenerada").textContent = direccionCompleta;
+      document.getElementById("resultadoDireccion").textContent = JSON.stringify(direccionObj, null, 2);
+    }
+  </script>
+</body>
+</html>
+

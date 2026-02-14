@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Formulario CURP</title>
+</head>
+<body>
+  <h2>Formulario CURP</h2>
+  <form id="formCURP">
+    Nombre: <input type="text" id="curpNombre"><br>
+    Apellido Paterno: <input type="text" id="curpApellidoPaterno"><br>
+    Apellido Materno: <input type="text" id="curpApellidoMaterno"><br>
+    Fecha de Nacimiento (AAAA-MM-DD): <input type="text" id="curpFechaNacimiento"><br>
+    Sexo (H/M): <input type="text" id="curpSexo"><br>
+    Estado (ej. DF, MC, NL): <input type="text" id="curpEstado"><br>
+    <button type="button" onclick="construirCURP()">Generar CURP</button>
+  </form>
+
+  <p><strong>CURP generado:</strong> <span id="curpGenerado"></span></p>
+  <pre id="resultadoCURP"></pre>
+
+  <script>
+    function construirCURP() {
+      var nombre = document.getElementById("curpNombre").value.trim().toUpperCase();
+      var apellidoPaterno = document.getElementById("curpApellidoPaterno").value.trim().toUpperCase();
+      var apellidoMaterno = document.getElementById("curpApellidoMaterno").value.trim().toUpperCase();
+      var fechaNacimiento = document.getElementById("curpFechaNacimiento").value;
+      var sexo = document.getElementById("curpSexo").value.trim().toUpperCase();
+      var estado = document.getElementById("curpEstado").value.trim().toUpperCase();
+
+      var primeraLetraPaterno = apellidoPaterno.charAt(0);
+      var vocalInternaPaterno = apellidoPaterno.slice(1).match(/[AEIOU]/);
+      vocalInternaPaterno = vocalInternaPaterno ? vocalInternaPaterno[0] : "X";
+      var primeraLetraMaterno = apellidoMaterno.charAt(0);
+      var primeraLetraNombre = nombre.charAt(0);
+
+      var partesFecha = fechaNacimiento.split("-");
+      var año = partesFecha[0].slice(2,4);
+      var mes = partesFecha[1];
+      var dia = partesFecha[2];
+      var fechaCURP = año + mes + dia;
+
+      var curp = primeraLetraPaterno + vocalInternaPaterno + primeraLetraMaterno + primeraLetraNombre + fechaCURP + sexo + estado;
+
+      var curpObj = 
+
+      document.getElementById("curpGenerado").textContent = curp;
+      document.getElementById("resultadoCURP").textContent = JSON.stringify(curpObj, null, 2);
+    }
+  </script>
+</body>
+</html>

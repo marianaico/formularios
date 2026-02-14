@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Formulario RFC</title>
+</head>
+<body>
+  <h2>Formulario RFC</h2>
+  <form id="formRFC">
+    Nombre: <input type="text" id="nombre"><br>
+    Apellido Paterno: <input type="text" id="apellidoPaterno"><br>
+    Apellido Materno: <input type="text" id="apellidoMaterno"><br>
+    Fecha de Nacimiento (AAAA-MM-DD): <input type="text" id="fechaNacimiento"><br>
+    <button type="button" onclick="construirRFC()">Generar RFC</button>
+  </form>
+
+  <p><strong>RFC generado:</strong> <span id="rfcGenerado"></span></p>
+  <pre id="resultadoRFC"></pre>
+
+  <script>
+    function construirRFC() {
+      var nombre = document.getElementById("nombre").value.trim().toUpperCase();
+      var apellidoPaterno = document.getElementById("apellidoPaterno").value.trim().toUpperCase();
+      var apellidoMaterno = document.getElementById("apellidoMaterno").value.trim().toUpperCase();
+      var fechaNacimiento = document.getElementById("fechaNacimiento").value;
+
+      
+      var primeraLetraPaterno = apellidoPaterno.charAt(0);
+      var vocalInternaPaterno = apellidoPaterno.slice(1).match(/[AEIOU]/);
+      vocalInternaPaterno = vocalInternaPaterno ? vocalInternaPaterno[0] : "X";
+
+      
+      var primeraLetraMaterno = apellidoMaterno.charAt(0);
+
+      
+      var primeraLetraNombre = nombre.charAt(0);
+
+      
+      var partesFecha = fechaNacimiento.split("-");
+      var año = partesFecha[0].slice(2,4);
+      var mes = partesFecha[1];
+      var dia = partesFecha[2];
+      var fechaRFC = año + mes + dia;
+
+      
+      var rfc = primeraLetraPaterno + vocalInternaPaterno + primeraLetraMaterno + primeraLetraNombre + fechaRFC;
+
+      
+      var rfcObj = 
+
+      document.getElementById("rfcGenerado").textContent = rfc;
+      document.getElementById("resultadoRFC").textContent = JSON.stringify(rfcObj, null, 2);
+    }
+  </script>
+</body>
+</html>
